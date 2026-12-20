@@ -18,6 +18,8 @@
 </head>
 <body>
   <main>
+    <video id="quay" aria-hidden="true" poster="quay.webp" muted loop playsinline preload="none" disablepictureinpicture></video>
+    <audio id="theme" src="title.mp3" loop preload="none"></audio>
     <h1><img src="wordmark.png" width="300" height="100" alt="Space &amp; Gunz"></h1>
     <section class="frame" aria-label="About the game">
       <div class="face">
@@ -26,6 +28,18 @@
         <a class="play" href="https://www.youtube.com/watch?v=_8OIwZPgIKc">Watch gameplay</a>
       </div>
     </section>
+    <div class="controls" hidden>
+      <button id="music" type="button" aria-pressed="false" aria-label="Title music" title="Carrier Wave">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h4V2h5v10h-1v1h-3v-1H9v-2h1V9h2V5H9v1H7v7H6v1H3v-1H2v-2h1v-1h2z"/></svg>
+        Music <span aria-hidden="true">Off</span>
+      </button>
+      <button id="motion" type="button" aria-label="Play background animation" title="Play background animation">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="start" d="M4 2h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H8v2H6v1H4z"/>
+          <path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+        </svg>
+      </button>
+    </div>
   </main>
 
   <footer>
@@ -51,18 +65,6 @@
       referrerpolicy="strict-origin-when-cross-origin"
       allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
   </dialog>
-  <script>
-    const trailer = document.querySelector('dialog')
-    const video = trailer.querySelector('iframe')
-    if (trailer.showModal) {
-      document.querySelector('.play').addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-        event.preventDefault()
-        trailer.showModal()
-        video.src = 'https://www.youtube-nocookie.com/embed/_8OIwZPgIKc?playsinline=1&autoplay=1'
-      })
-      trailer.addEventListener('close', () => video.removeAttribute('src'))
-    }
-  </script>
+  <script type="module" src="media.js"></script>
 </body>
 </html>
