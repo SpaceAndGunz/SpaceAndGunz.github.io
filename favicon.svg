@@ -7,6 +7,6 @@
   </linearGradient>
   <rect width="56" height="56" rx="8" fill="#101222"/>
   <!-- The title's ampersand, on its original 42 by 36 grid. -->
-  <path transform="translate(9 8) skewX(-11.31)" fill="url(#amber)" fill-rule="evenodd"
+  <path transform="translate(12.5 9.5) skewX(-11.31)" fill="url(#amber)" fill-rule="evenodd"
     d="M9 0H29L34 5V11L28 16L32 20L37 15L43 21L38 26L44 32L39 37L33 32L29 36H6L0 30V21L6 15L3 12V6ZM14 7H23V10L19 13L14 10ZM11 23L14 20L24 28H11Z"/>
 </svg>
