@@ -2,6 +2,8 @@ const quay = document.querySelector('#quay')
 const theme = document.querySelector('#theme')
 const motion = document.querySelector('#motion')
 const music = document.querySelector('#music')
+const retro = document.querySelector('#retro')
+const originalTheme = theme.src
 const trailer = document.querySelector('dialog')
 const video = trailer.querySelector('iframe')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -68,6 +70,17 @@ music.addEventListener('click', () => {
   if (theme.error) theme.load()
   listen = theme.paused
   updateMusic()
+})
+retro.addEventListener('click', () => {
+  const enabled = retro.getAttribute('aria-pressed') !== 'true'
+  retro.setAttribute('aria-pressed', String(enabled))
+  // Both arrangements share the same two-minute loop.
+  const position = theme.currentTime
+  theme.src = enabled ? new URL('./title-16bit.mp3', import.meta.url) : originalTheme
+  theme.load()
+  theme.currentTime = position
+  updateMusic()
+  showMusicState()
 })
 reduced.addEventListener('change', () => {
   animate = !reduced.matches
