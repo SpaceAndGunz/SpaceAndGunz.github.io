@@ -31,7 +31,7 @@ function updateMotion() {
     return
   }
   // With reduced motion or data saving, only fetch the movie on request.
-  if (!quay.src) quay.src = new URL('./quay.mp4', import.meta.url)
+  if (!quay.src) quay.src = new URL('./quay.mp4?v=98fe71b', import.meta.url)
   quay.play().catch(error => {
     if (error.name !== 'AbortError') showMotionState()
   })
