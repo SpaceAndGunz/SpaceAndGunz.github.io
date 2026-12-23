@@ -37,7 +37,7 @@ main {
   grid-template-columns: min(48vw, 680px);
   padding: 5vh 0 9vh 5vw;
   gap: clamp(18px, 4vh, 60px);
-  background: url(quay.webp) 72% 54% / cover no-repeat;
+  background: url(quay.webp?v=0d03f94) 72% 54% / cover no-repeat;
 }
 #quay {
   position: absolute;
@@ -223,7 +223,7 @@ iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0 }
     align-content: space-between;
     padding: 64px 0 18px;
     gap: 0;
-    background: url(quay.webp) 83% top / auto var(--scene) no-repeat;
+    background: url(quay.webp?v=0d03f94) 83% top / auto var(--scene) no-repeat;
   }
   #quay { height: var(--scene); object-position: 83% top }
   main::before {
